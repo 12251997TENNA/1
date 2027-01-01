@@ -1,0 +1,28 @@
+# Amalgam 简体中文源码版（实验构建）
+
+本包基于上传的 Amalgam-master 源码进行界面汉化。
+
+## 当前修改
+- 汉化 `SDK/Vars.h` 中大量配置项名称、下拉选项和分类名称。
+- 汉化 ImGui 菜单中的常见标签、分页和提示。
+- 在 Freetype 自定义字体构建中加入 Windows 微软雅黑 TTC 字体及完整中文 glyph range。
+- 未修改功能变量标识符、枚举常量和功能算法。
+
+## 字体要求
+汉化字体加载路径为：
+- `C:\Windows\Fonts\msyh.ttc`
+- `C:\Windows\Fonts\msyhbd.ttc`
+
+请在 Windows 系统确认存在这两个文件。若不存在，程序会回退到原始内置西文字体（中文可能显示为方框）。
+
+## 编译
+推荐 Visual Studio 2022，安装“使用 C++ 的桌面开发”工作负载及 Windows 10/11 SDK。
+打开 `Amalgam.sln`，选择：
+- Configuration: `ReleaseFreetypeAVX2`
+- Platform: `x64`
+然后生成解决方案。也可以双击源码根目录的 `一键编译-ReleaseFreetypeAVX2-x64.bat`（建议从 VS x64 Native Tools 命令提示符运行）。
+
+输出 DLL 名称通常为 `Amalgamx64ReleaseFreetypeAVX2.dll`。
+
+## 重要说明
+本环境没有 MSVC / Visual Studio / Windows SDK，无法在这里产出并验证可用 DLL。本包是已修改源码，尚未经过 Windows 编译和游戏内测试。汉化覆盖面较大，但不应宣称已经逐字覆盖整个项目所有运行时文本。
