@@ -1,0 +1,29 @@
+name: Build Amalgam Simplified Chinese (x64)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore Amalgam.sln
+
+      - name: Build ReleaseFreetypeAVX2 x64
+        run: msbuild Amalgam.sln /m /p:Platform=x64 /p:Configuration=ReleaseFreetypeAVX2
+
+      - name: Upload compiled DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Amalgam-Simplified-Chinese-x64-ReleaseFreetypeAVX2
+          path: output/x64/ReleaseFreetypeAVX2/*.dll
+          if-no-files-found: error
